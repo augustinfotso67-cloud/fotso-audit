@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méthodologie d'audit v1.0 — FOTSO COMPANY</title>
+<meta name="description" content="La méthodologie d'audit FOTSO, publique et reproductible : 6 dimensions de red flags, seuils chiffrés et grille de verdict DÉPLOYABLE / À REVOIR / INUTILISABLE.">
+<meta name="theme-color" content="#0a2540">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FOTSO COMPANY">
+<meta property="og:title" content="Méthodologie d'audit FOTSO v1.0 — 6 dimensions, un verdict">
+<meta property="og:description" content="Seuils chiffrés, red flags et grille de verdict. Publique, reproductible, open-source.">
+<meta property="og:image" content="FOTSO_01_courbe.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23facc15'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%230a2540'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0a2540; --navy-deep: #06182e; --accent: #facc15; --accent-deep: #ca8a04;
+    --text: #1f2937; --muted: #6b7280; --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+    --green: #16a34a; --amber: #d97706; --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .topbar { background: var(--navy); padding: 18px 0; }
+  .topbar-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .brand-mark {
+    width: 36px; height: 36px; background: var(--accent); color: var(--navy); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+  }
+  .brand-text { color: #fff; font-weight: 700; letter-spacing: 3px; font-size: 14px; }
+  .nav-back { margin-left: auto; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-decoration: none; white-space: nowrap; }
+
+  header.hero { padding: 64px 0 44px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); }
+  .eyebrow { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+  h1 { font-size: 36px; line-height: 1.15; color: var(--navy); margin-bottom: 18px; letter-spacing: -0.5px; }
+  .lead { font-size: 18px; max-width: 620px; }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 24px; }
+  p { margin-bottom: 14px; }
+
+  .rule { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 24px 26px; font-size: 16.5px; }
+  .rule ol { margin: 10px 0 0 20px; }
+  .rule li { margin: 4px 0; }
+
+  .dims { display: grid; gap: 16px; }
+  .dim { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+  .dim-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dim-num { flex-shrink: 0; width: 32px; height: 32px; background: var(--navy); color: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .dim h3 { font-size: 18px; color: var(--navy); }
+  .dim ul { list-style: none; }
+  .dim li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+  .dim li:last-child { border-bottom: none; }
+  .sev { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; }
+  .sev.major { background: rgba(220,38,38,0.1); color: var(--red); }
+  .sev.minor { background: rgba(217,119,6,0.12); color: var(--amber); }
+  .sev.info { background: rgba(10,37,64,0.07); color: var(--navy); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .verdict { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .verdict.green { background: rgba(22,163,74,0.12); color: var(--green); }
+  .verdict.amber { background: rgba(217,119,6,0.12); color: var(--amber); }
+  .verdict.red { background: rgba(220,38,38,0.1); color: var(--red); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .oss { background: var(--navy); color: #dbe4ef; border-radius: 14px; padding: 28px; }
+  .oss h3 { color: #fff; margin-bottom: 8px; font-size: 20px; }
+  .oss code { background: rgba(255,255,255,0.08); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+  .oss a { color: var(--accent); font-weight: 600; }
+
+  .cta { text-align: center; padding: 56px 0 64px; }
+  .cta h3 { font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+  .cta p { color: var(--muted); margin-bottom: 24px; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--navy); color: #fff; box-shadow: 0 4px 14px rgba(10,37,64,0.25); }
+
+  footer { text-align: center; padding: 32px 0; color: var(--muted); font-size: 13px; background: var(--surface); border-top: 1px solid var(--border); }
+  footer .brand-f { color: var(--navy); font-weight: 700; letter-spacing: 1.5px; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; }
+    .lead { font-size: 16.5px; }
+    .brand-text { letter-spacing: 1.5px; font-size: 13px; }
+    .topbar-inner { padding: 0 16px; gap: 10px; }
+    th, td { padding: 10px; font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><div class="brand-mark">F</div><div class="brand-text">FOTSO&nbsp;COMPANY</div></a>
+    <a class="nav-back" href="index.html">← RETOUR</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MÉTHODOLOGIE PUBLIQUE · v1.0</div>
+    <h1>Comment nous rendons un verdict</h1>
+    <p class="lead">
+      Chaque audit FOTSO passe par la même grille de 6 dimensions, avec des seuils chiffrés.
+      Elle est publique pour une raison simple : un verdict que vous ne pouvez pas vérifier
+      ne vaut pas mieux que le marketing qu'il prétend juger.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>La règle d'or</h2>
+    <div class="rule">
+      <strong>Lisez dans cet ordre :</strong>
+      <ol>
+        <li>le <strong>ratio de Sharpe</strong> ;</li>
+        <li>les <strong>dates</strong> (longueur de l'échantillon, arrivée des investisseurs) ;</li>
+        <li>l'<strong>allocation</strong> (instruments, levier) ;</li>
+        <li>le titre clinquant — en dernier.</li>
+      </ol>
+      <p style="margin-top:12px;margin-bottom:0">Un rendement incompatible avec le Sharpe, c'est un titre qui ment sur le risque.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Les 6 dimensions</h2>
+    <p class="note" style="margin:-10px 0 20px">
+      <span class="sev major">MAJEUR</span> = verdict INUTILISABLE d'office ·
+      <span class="sev minor">MINEUR</span> = verdict plafonné à À REVOIR
+    </p>
+    <div class="dims">
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">1</div><h3>Statistique</h3></div>
+        <ul>
+          <li><span class="sev info">SEUIL</span><span>Sharpe : sain au-dessus de 1,0 ; sous 0,5, pas d'edge réel.</span></li>
+          <li><span class="sev info">SEUIL</span><span>Max drawdown : sain sous 10 % ; au-delà de 20 %, échec de préservation du capital.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Profit factor au-dessus de 4 : suspect, probablement sur-optimisé.</span></li>
+          <li><span class="sev major">MAJEUR</span><span>Profit factor au-dessus de 10 : ce n'est pas un edge crédible en réel.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Z-score des séries sous −1,96 : alternance gain/perte anormale.</span></li>
+          <li><span class="sev info">CONTRÔLE</span><span>Sortino, Recovery Factor, Calmar, expectancy par trade cohérente avec le rendement affiché.</span></li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">2</div><h3>Comportement de trade</h3></div>
+        <ul>
+          <li><span class="sev major">MAJEUR</span><span>Martingale : taille de lot multipliée après les pertes, de façon répétée.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Sur-exposition : plus de 5 positions ouvertes en même temps (grid, hedging incontrôlé).</span></li>
+          <li><span class="sev info">CONTRÔLE</span><span>Averaging sans stop, recovery infini, absence de stop loss.</span></li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">3</div><h3>Sécurité technique</h3></div>
+        <ul>
+          <li><span class="sev major">MAJEUR</span><span>L'EA exige « Allow DLL imports » — <a href="blog/dll-imports-red-flag-fr.html">voir notre article</a>.</span></li>
+          <li><span class="sev major">MAJEUR</span><span>WebRequest vers des serveurs inconnus.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Fichier .ex4/.ex5 opaque, sans code source inspectable.</span></li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">4</div><h3>Transparence</h3></div>
+        <ul>
+          <li><span class="sev major">MAJEUR</span><span>Track record non vérifiable en externe (Myfxbook, MQL5 Signals) — une capture d'écran n'est pas une preuve.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Compte réel ou démo pas clairement indiqué.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Identité du développeur invérifiable.</span></li>
+          <li><span class="sev info">CONTRÔLE</span><span>Les investisseurs sont-ils arrivés avant ou après la performance affichée ?</span></li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">5</div><h3>Durabilité long terme</h3></div>
+        <ul>
+          <li><span class="sev minor">MINEUR</span><span>Moins de 30 trades : impossible de distinguer un edge de la chance.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Échantillon de moins de 6 mois : le drawdown affiché est intermédiaire, pas final.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>100 % sur un seul instrument : exposition binaire aux événements.</span></li>
+          <li><span class="sev info">CONTRÔLE</span><span>Walk-forward sur plusieurs fenêtres, test hors échantillon, stabilité entre régimes de marché.</span></li>
+        </ul>
+      </div>
+
+      <div class="dim">
+        <div class="dim-head"><div class="dim-num">6</div><h3>Claims marketing</h3></div>
+        <ul>
+          <li><span class="sev minor">MINEUR</span><span>Win rate au-dessus de 90 % ou drawdown sous 1 % : cache presque toujours un risque de queue.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Langage gourou (« secret », « garanti », « domine le marché »).</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Pousse vers le privé / les DM, loin de tout regard public.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Levier extrême (300:1) présenté comme normal.</span></li>
+          <li><span class="sev minor">MINEUR</span><span>Frais de performance au-delà de 20 %, ou prélevés sur du P&amp;L latent.</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>La grille de verdict</h2>
+    <table>
+      <thead><tr><th>Verdict</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td><span class="verdict green">DÉPLOYABLE</span></td><td>Sharpe ≥ 0,7 · Max DD ≤ 10 % · Profit factor ≥ 1,10 · au moins 30 trades · aucun red flag</td></tr>
+        <tr><td><span class="verdict amber">À REVOIR</span></td><td>Sharpe ≥ 0,5 · Max DD ≤ 20 % · Profit factor ≥ 1,00 · red flags mineurs uniquement</td></tr>
+        <tr><td><span class="verdict red">INUTILISABLE</span></td><td>Tout le reste, ou un seul red flag majeur</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Un seul critère manqué suffit à descendre d'un niveau. Le Sharpe est calculé sur des rendements journaliers (jours sans trade inclus), pas trade par trade : sinon il est artificiellement gonflé.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Vérifiable, pas seulement lisible</h2>
+    <div class="oss">
+      <h3>Le toolkit est open-source</h3>
+      <p>Cette grille est implémentée dans <code>fotso-audit-toolkit</code>, une bibliothèque Python sous licence MIT. Vous pouvez relancer nos calculs sur vos propres données et obtenir le même verdict.</p>
+      <p style="margin-bottom:0"><a href="https://github.com/augustinfotso67-cloud/fotso-audit-toolkit" target="_blank" rel="noopener">Voir le code sur GitHub →</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="cta wrap">
+  <h3>Faites passer votre stratégie dans la grille</h3>
+  <p>Rapport structuré et verdict clair sous 48 h, dès 25 $.</p>
+  <a class="btn" href="https://wa.me/237656800446?text=Bonjour%20FOTSO%20COMPANY%2C%20je%20souhaite%20un%20audit%20de%20mon%20" target="_blank" rel="noopener">Démarrer sur WhatsApp</a>
+</div>
+
+<footer>
+  <span class="brand-f">FOTSO COMPANY</span> · Méthodologie d'audit v1.0 · Anti-overfit. Anti-gourou. Données d'abord.
+</footer>
+
+</body>
+</html>
