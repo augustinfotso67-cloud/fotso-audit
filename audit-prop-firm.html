@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit prop firm : votre robot passera-t-il le challenge ? — FOTSO COMPANY</title>
+<meta name="description" content="Nous rejouons l'historique de votre Expert Advisor contre les règles de votre prop firm : taux de réussite, comptes perdus, durée et risque par trade adapté. Verdict sous 48 h.">
+<meta name="theme-color" content="#0a2540">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FOTSO COMPANY">
+<meta property="og:title" content="Votre robot passera-t-il le challenge ?">
+<meta property="og:description" content="Son historique rejoué contre les règles de votre prop firm, avant de payer les frais.">
+<meta property="og:image" content="FOTSO_01_courbe.jpeg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23facc15'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%230a2540'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0a2540; --navy-deep: #06182e; --accent: #facc15; --accent-deep: #ca8a04;
+    --text: #1f2937; --muted: #6b7280; --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
+    --green: #16a34a; --amber: #d97706; --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .topbar { background: var(--navy); padding: 18px 0; }
+  .topbar-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .brand-mark {
+    width: 36px; height: 36px; background: var(--accent); color: var(--navy); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+  }
+  .brand-text { color: #fff; font-weight: 700; letter-spacing: 3px; font-size: 14px; }
+  .nav-back { margin-left: auto; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-decoration: none; white-space: nowrap; }
+
+  header.hero { padding: 64px 0 44px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); }
+  .eyebrow { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+  h1 { font-size: 36px; line-height: 1.15; color: var(--navy); margin-bottom: 18px; letter-spacing: -0.5px; }
+  .lead { font-size: 18px; max-width: 620px; }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 24px; }
+  p { margin-bottom: 14px; }
+
+  .rule { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 24px 26px; font-size: 16.5px; }
+  .rule ol { margin: 10px 0 0 20px; }
+  .rule li { margin: 4px 0; }
+
+  .dims { display: grid; gap: 16px; }
+  .dim { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+  .dim-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dim-num { flex-shrink: 0; width: 32px; height: 32px; background: var(--navy); color: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .dim h3 { font-size: 18px; color: var(--navy); }
+  .dim ul { list-style: none; }
+  .dim li { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+  .dim li:last-child { border-bottom: none; }
+  .sev { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; }
+  .sev.major { background: rgba(220,38,38,0.1); color: var(--red); }
+  .sev.minor { background: rgba(217,119,6,0.12); color: var(--amber); }
+  .sev.info { background: rgba(10,37,64,0.07); color: var(--navy); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .verdict { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+  .verdict.green { background: rgba(22,163,74,0.12); color: var(--green); }
+  .verdict.amber { background: rgba(217,119,6,0.12); color: var(--amber); }
+  .verdict.red { background: rgba(220,38,38,0.1); color: var(--red); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .oss { background: var(--navy); color: #dbe4ef; border-radius: 14px; padding: 28px; }
+  .oss h3 { color: #fff; margin-bottom: 8px; font-size: 20px; }
+  .oss code { background: rgba(255,255,255,0.08); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+  .oss a { color: var(--accent); font-weight: 600; }
+
+  .cta { text-align: center; padding: 56px 0 64px; }
+  .cta h3 { font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+  .cta p { color: var(--muted); margin-bottom: 24px; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--navy); color: #fff; box-shadow: 0 4px 14px rgba(10,37,64,0.25); }
+
+  footer { text-align: center; padding: 32px 0; color: var(--muted); font-size: 13px; background: var(--surface); border-top: 1px solid var(--border); }
+  footer .brand-f { color: var(--navy); font-weight: 700; letter-spacing: 1.5px; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; }
+    .lead { font-size: 16.5px; }
+    .brand-text { letter-spacing: 1.5px; font-size: 13px; }
+    .topbar-inner { padding: 0 16px; gap: 10px; }
+    th, td { padding: 10px; font-size: 13.5px; }
+  }
+
+  /* Page audit prop firm */
+  .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
+  .hero-price { font-size: 15px; color: var(--muted); }
+  .hero-price strong { color: var(--navy); font-size: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
+  .card + .card, .card + p, p + .card { margin-top: 18px; }
+  .card h3 { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+  .card .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; }
+  .c-pass { background: #1d5fa8; } .c-fail { background: #dc2626; } .c-none { background: #cbd5e1; }
+  .row + .row { margin-top: 18px; }
+  .row-label { font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .bar { display: flex; gap: 2px; height: 28px; }
+  .seg { position: relative; border-radius: 4px; color: #fff; font-size: 13px; font-weight: 600; line-height: 28px; padding-left: 10px; min-width: 4px; }
+  .seg.bare { padding-left: 0; }
+  .seg.c-none { color: #0a2540; }
+  .seg:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .seg::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 0; width: max-content; max-width: 230px;
+    background: var(--navy-deep); color: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.4; padding: 7px 10px; border-radius: 6px;
+    opacity: 0; pointer-events: none; transition: opacity 0.12s; z-index: 2;
+  }
+  .seg.tip-right::after { left: auto; right: 0; }
+  .seg:hover::after, .seg:focus-visible::after { opacity: 1; }
+
+  .table-scroll { overflow-x: auto; margin-top: 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sim th, .sim td { text-align: right; white-space: nowrap; }
+  .sim thead tr:first-child th:first-child, .sim td:first-child { text-align: left; }
+  .sim thead th.grp { text-align: center; border-left: 1px solid rgba(255,255,255,0.25); }
+  .sim tr.hl td { background: #fef9e7; font-weight: 600; }
+
+  .steps { display: grid; gap: 20px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step strong { color: var(--navy); display: block; }
+  .step span { color: var(--muted); font-size: 15px; }
+  .list { list-style: none; }
+  .list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15.5px; }
+  .list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .list strong { color: var(--navy); }
+  .list a { color: var(--navy); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .btn:hover { background: var(--navy-deep); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+  @media (max-width: 640px) { .card { padding: 20px; } }
+  @media (max-width: 480px) { .sim th { font-size: 10px; letter-spacing: 0; } .sim th, .sim td { padding: 9px 5px; } .sim td { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .seg::after { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><div class="brand-mark">F</div><div class="brand-text">FOTSO&nbsp;COMPANY</div></a>
+    <a class="nav-back" href="index.html">← RETOUR</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AUDIT PROP FIRM</div>
+    <h1>Votre robot passera-t-il le challenge&nbsp;?</h1>
+    <p class="lead">
+      Nous rejouons son historique contre les règles de votre prop firm. Vous savez combien
+      de tentatives auraient réussi, combien auraient perdu le compte, et quel risque par
+      trade utiliser. Avant de payer les frais d'inscription.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="https://wa.me/237656800446?text=Bonjour%20FOTSO%20COMPANY%2C%20je%20souhaite%20un%20audit%20prop%20firm%20de%20mon%20robot.%20Firme%20et%20taille%20du%20compte%20%3A%20" target="_blank" rel="noopener">Demander un audit prop firm</a>
+      <span class="hero-price"><strong>35 $</strong> · rapport sous 48 h</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Un exemple réel : notre propre robot</h2>
+    <p>
+      Nous avons développé une stratégie de suivi de tendance sur l'or. Ses résultats de 2022 à 2026
+      étaient bons. Avant de l'envoyer en challenge, nous l'avons testée sur les années
+      que ce premier backtest ne montrait pas. Mêmes règles, mêmes coûts, même risque.
+    </p>
+
+    <div class="card">
+      <h3>Que deviennent les challenges démarrés avec ce robot&nbsp;?</h3>
+      <p class="sub">2 % de risque par trade · objectif +10 %, perte maximale de 5 % par jour et 10 % au total, 4 jours de trading minimum, sans limite de temps</p>
+      <div class="legend">
+        <span><i class="swatch c-pass"></i>Réussi</span>
+        <span><i class="swatch c-fail"></i>Compte perdu</span>
+        <span><i class="swatch c-none"></i>Toujours en cours à la fin des données</span>
+      </div>
+      <div class="row">
+        <div class="row-label">2022-2026, la période du premier backtest</div>
+        <div class="bar">
+          <div class="seg c-pass" style="flex:90" tabindex="0" data-tip="Réussi : 90 % de 145 départs, en 12 mois (médiane)">90 %</div>
+          <div class="seg c-fail bare tip-right" style="flex:1" tabindex="0" data-tip="Compte perdu : 1 %"></div>
+          <div class="seg c-none tip-right" style="flex:9" tabindex="0" data-tip="Toujours en cours : 9 %">9 %</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label">2008-2021, les années non montrées</div>
+        <div class="bar">
+          <div class="seg c-pass" style="flex:56" tabindex="0" data-tip="Réussi : 56 % de 533 départs, en 11 mois (médiane)">56 %</div>
+          <div class="seg c-fail" style="flex:31" tabindex="0" data-tip="Compte perdu : 31 %">31 %</div>
+          <div class="seg c-none tip-right" style="flex:13" tabindex="0" data-tip="Toujours en cours : 13 %">13 %</div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="sim num">
+          <thead>
+            <tr><th rowspan="2">Risque<br>par trade</th><th colspan="2" class="grp">2022-2026</th><th colspan="2" class="grp">2008-2021</th></tr>
+            <tr><th>Réussi</th><th>Perdu</th><th>Réussi</th><th>Perdu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 %</td><td>50 %</td><td>0 %</td><td>62 %</td><td>3 %</td></tr>
+            <tr><td>1,5 %</td><td>88 %</td><td>0 %</td><td>61 %</td><td>25 %</td></tr>
+            <tr class="hl"><td>2 %</td><td>90 %</td><td>1 %</td><td>56 %</td><td>31 %</td></tr>
+            <tr><td>2,5 %</td><td>86 %</td><td>6 %</td><td>56 %</td><td>36 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Un challenge est démarré à chaque jour où un trade se clôture, puis suivi dans l'ordre réel des trades. Le complément à 100 % correspond aux challenges toujours en cours à la fin des données.</p>
+    </div>
+
+    <p>
+      Sur la première période seule, un vendeur aurait annoncé «&nbsp;90 % de réussite&nbsp;». Sur la
+      seconde, près d'un compte sur trois est perdu, et 8 années complètes sur 13 sont perdantes.
+      Nous avons abandonné ce robot. C'est ce type de réponse que vous recevez.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que vous recevez</h2>
+    <div class="card">
+      <ul class="list">
+        <li><strong>Vos chances de réussite</strong>, calculées avec les chiffres de votre firme : objectif, perte par jour, perte totale, jours minimum et limite de temps. Un challenge en deux phases est simulé phase par phase.</li>
+        <li><strong>La cause des échecs</strong> : limite du jour, limite totale ou délai dépassé.</li>
+        <li><strong>La durée à prévoir</strong> avant d'atteindre l'objectif.</li>
+        <li><strong>Le risque par trade adapté</strong> : la simulation est refaite à plusieurs niveaux de risque.</li>
+        <li><strong>Le résultat année par année</strong>, pour voir si tout repose sur une seule bonne période.</li>
+        <li><strong>Le rapport d'audit habituel</strong> : note sur 10, 5 problèmes prioritaires, 3 recommandations et un verdict selon <a href="methodologie.html">notre méthodologie publique</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <div class="steps">
+      <div class="step"><div class="dim-num">1</div><div><strong>Vous envoyez trois choses</strong><span>Le rapport MetaTrader 5 de votre robot (.xlsx ou .htm), le nom et les règles de votre firme, et le risque par trade utilisé dans ce rapport.</span></div></div>
+      <div class="step"><div class="dim-num">2</div><div><strong>Nous rejouons les challenges</strong><span>D'abord dans l'ordre réel des trades, puis sur 2 000 historiques simulés en tirant au hasard vos jours de trading, pour mesurer la part de chance.</span></div></div>
+      <div class="step"><div class="dim-num">3</div><div><strong>Vous recevez le rapport sous 48 h</strong><span>Avec un verdict, et ce qu'il faudrait changer ou vérifier avant de payer un challenge.</span></div></div>
+    </div>
+    <p class="note" style="margin-top:22px">Autre format (MT4, export de courtier, Myfxbook)&nbsp;? Montrez-le-nous d'abord : nous vous dirons s'il est exploitable avant tout paiement. Ne nous envoyez jamais de mot de passe de compte, nous n'en avons pas besoin.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Les seuils du verdict</h2>
+    <table>
+      <thead><tr><th>Verdict</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td><span class="verdict green">DÉPLOYABLE</span></td><td>Au moins 70 % de challenges réussis, au plus 10 % de comptes perdus, objectif atteint en 6 mois ou moins (médiane), et plus de la moitié des années gagnantes</td></tr>
+        <tr><td><span class="verdict amber">À REVOIR</span></td><td>Un ou plusieurs de ces seuils manqués, sans condition d'élimination</td></tr>
+        <tr><td><span class="verdict red">INUTILISABLE</span></td><td>Autant de comptes perdus que de réussites ou plus, ou profit factor de 1,00 ou moins, ou la moitié des années perdantes ou plus</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Historique de moins de 30 trades ou de moins de 6 mois : le verdict est plafonné à À REVOIR.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que cet audit ne peut pas dire</h2>
+    <div class="rule">
+      <ul class="list">
+        <li><strong>L'avenir.</strong> Un bon résultat sur le passé ne garantit pas la réussite d'un challenge.</li>
+        <li><strong>Les pertes latentes.</strong> Un rapport MT5 ne montre que les trades clôturés, alors que les firmes comptent aussi les positions ouvertes. Le risque réel peut donc être plus élevé que la simulation.</li>
+        <li><strong>L'effet des règles particulières.</strong> Nous ne simulons pas la perte maximale suiveuse (trailing), la règle de régularité, ni les interdictions de trader pendant les news ou le week-end. Si votre firme en applique une, dites-le-nous avant de payer.</li>
+        <li><strong>La position de votre firme.</strong> Nous ne sommes affiliés à aucune prop firm. Vérifiez qu'elle autorise les robots et relisez ses règles à jour.</li>
+      </ul>
+    </div>
+    <p class="note">Cet audit est une analyse statistique, pas un conseil en investissement.</p>
+  </div>
+</section>
+
+<div class="cta wrap">
+  <h3>Testez votre robot avant de payer le challenge</h3>
+  <p>35 $ · rapport et verdict sous 48 h</p>
+  <a class="btn" href="https://wa.me/237656800446?text=Bonjour%20FOTSO%20COMPANY%2C%20je%20souhaite%20un%20audit%20prop%20firm%20de%20mon%20robot.%20Firme%20et%20taille%20du%20compte%20%3A%20" target="_blank" rel="noopener">Démarrer sur WhatsApp</a>
+</div>
+
+<footer>
+  <span class="brand-f">FOTSO COMPANY</span> · Audit prop firm · Anti-overfit. Anti-gourou. Données d'abord.
+</footer>
+
+</body>
+</html>

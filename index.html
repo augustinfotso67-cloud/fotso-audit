@@ -217,6 +217,8 @@
     padding-top: 12px;
     border-top: 1px solid var(--border);
   }
+  .service-card.wide { grid-column: 1 / -1; border-top: 3px solid var(--accent); }
+  .service-card .more { display: inline-block; margin-top: 8px; color: var(--navy); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
   .service-card .price-line {
     color: var(--navy); font-weight: 700; font-size: 18px;
   }
@@ -593,12 +595,28 @@
 
 <section>
   <div class="wrap">
-    <h2>Les 4 services</h2>
+    <h2>Les 5 services</h2>
     <p style="color: var(--muted); font-size: 15px; margin-bottom: 24px; margin-top: -12px;">
-      Une seule méthodologie d'audit statistique appliquée à 4 cibles distinctes.
+      Une seule méthodologie d'audit statistique appliquée à 5 cibles distinctes.
       Verdict clair sous 48 h.
     </p>
     <div class="services-grid">
+
+      <div class="service-card wide">
+        <span class="tag new">NOUVEAU</span>
+        <h4>Audit Prop Firm</h4>
+        <div class="audience">Pour ceux qui veulent passer un challenge avec un robot</div>
+        <div class="features">
+          Je rejoue l'historique de ton EA contre les règles de ta prop firm :
+          chances de réussite, comptes perdus, durée et risque par trade adapté.
+          Avant que tu paies le challenge.
+          <a class="more" href="audit-prop-firm.html">Voir un exemple réel →</a>
+        </div>
+        <div class="footer-line">
+          <span class="price-line">35 $</span>
+          <span class="delay-line">Livraison sous 48 h</span>
+        </div>
+      </div>
 
       <div class="service-card">
         <span class="tag">FONDATION</span>
@@ -666,7 +684,7 @@
 
 <section>
   <div class="wrap">
-    <h2>Le livrable (identique pour les 4 services)</h2>
+    <h2>Le livrable (commun aux 5 services)</h2>
     <div class="deliverable">
       <h3>Rapport d'audit structuré</h3>
       <p style="color:var(--muted);font-size:15px">
@@ -691,7 +709,7 @@
       </ul>
       <div class="pricing">
         <div class="price"><span class="price-note">dès</span> 25 $</div>
-        <div class="price-note">tarif de lancement · 30 $ pour l'audit de journal</div>
+        <div class="price-note">tarif de lancement · 30 $ pour l'audit de journal · 35 $ pour l'audit prop firm</div>
         <div class="delay-badge">Livraison sous 48 h</div>
       </div>
     </div>
