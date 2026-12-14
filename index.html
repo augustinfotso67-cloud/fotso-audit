@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Augustin Fotso — Audit d'Expert Advisors</title>
 <meta name="description" content="Audit statistique professionnel de vos Expert Advisors MetaTrader. Détection d'overfitting, de curve-fitting et de biais avant tout déploiement de capital.">
+<meta name="theme-color" content="#0a2540">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FOTSO COMPANY">
+<meta property="og:title" content="FOTSO COMPANY — Audit d'Expert Advisors">
+<meta property="og:description" content="Vos résultats de trading sont-ils un vrai edge — ou un beau mensonge ? Verdict statistique honnête en 48 h.">
+<meta property="og:image" content="FOTSO_01_courbe.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23facc15'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%230a2540'%3EF%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --navy: #0a2540;
@@ -58,7 +66,7 @@
     font-size: 14px;
   }
   .topbar .brand-tag {
-    margin-left: auto;
+    margin-left: auto; text-decoration: none; white-space: nowrap;
     color: var(--accent);
     font-size: 11px;
     letter-spacing: 2px;
@@ -336,6 +344,7 @@
     .lead { font-size: 17px; }
     header { padding: 56px 0 40px; }
     .delay-badge { margin-left: 0; }
+    .topbar .brand-text { letter-spacing: 1.5px; }
   }
   /* ARTICLES SECTION */
 .articles-section {
@@ -383,7 +392,7 @@
 
 .articles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 28px;
   margin-top: 50px;
 }
@@ -512,7 +521,7 @@
   <div class="topbar-inner">
     <div class="brand-mark">F</div>
     <div class="brand-text">FOTSO&nbsp;COMPANY</div>
-    <div class="brand-tag">QUANT · AUDIT · RESEARCH</div>
+    <a class="brand-tag" href="#contact">DEMANDER UN AUDIT →</a>
   </div>
 </div>
 
@@ -654,7 +663,8 @@
     <div class="deliverable">
       <h3>Rapport d'audit structuré</h3>
       <p style="color:var(--muted);font-size:15px">
-        Vous m'envoyez votre rapport Strategy Tester (.xlsx ou .htm).
+        Vous m'envoyez vos données (rapport Strategy Tester, journal de trading,
+        historique de signaux ou track record du provider).
         Je vous retourne un rapport structuré.
       </p>
       <ul>
@@ -673,8 +683,8 @@
         </li>
       </ul>
       <div class="pricing">
-        <div class="price">25 $</div>
-        <div class="price-note">tarif de lancement</div>
+        <div class="price"><span class="price-note">dès</span> 25 $</div>
+        <div class="price-note">tarif de lancement · 30 $ pour l'audit de journal</div>
         <div class="delay-badge">Livraison sous 48 h</div>
       </div>
     </div>
@@ -700,18 +710,6 @@
   </div>
 </section>
 
-<div class="cta wrap">
-  <h3>Auditons votre Expert Advisor</h3>
-  <p>Réponse sous 24 h. Livraison du rapport sous 48 h.</p>
-  <div class="btns">
-    <a class="btn btn-primary" href="https://wa.me/237656800446" target="_blank" rel="noopener">
-      Démarrer sur WhatsApp
-    </a>
-    <a class="btn btn-secondary" href="mailto:augustin.fotso.quant@gmail.com">
-      Écrire un email
-    </a>
-  </div>
-</div>
 <!-- ARTICLES / METHODOLOGY SECTION -->
   <!-- SECTION VIDÉO MANIFESTE -->
 <section class="manifesto-video">
@@ -744,12 +742,12 @@
       <article class="article-card">
         <div class="article-card-tag">SÉCURITÉ · MÉTHODOLOGIE</div>
         <h3 class="article-card-title">
-          Allow DLL Imports: Anatomy of an EA Install Red Flag
+          Allow DLL Imports : anatomie d'un red flag à l'installation d'un EA
         </h3>
         <p class="article-card-excerpt">
-          Why a single MetaTrader checkbox separates legitimate
-          Expert Advisor developers from the rest — and what to
-          do before you click it.
+          Pourquoi une simple case à cocher dans MetaTrader sépare
+          les développeurs d'Expert Advisors légitimes des autres — et
+          que faire avant de cliquer.
         </p>
         <div class="article-card-meta">
           <span>Augustin Kuate Fotso</span>
@@ -796,6 +794,19 @@
     </div>
   </div>
 </section>
+
+<div class="cta wrap" id="contact">
+  <h3>Auditons vos résultats de trading</h3>
+  <p>Réponse sous 24 h. Livraison du rapport sous 48 h.</p>
+  <div class="btns">
+    <a class="btn btn-primary" href="https://wa.me/237656800446?text=Bonjour%20FOTSO%20COMPANY%2C%20je%20souhaite%20un%20audit%20de%20mon%20" target="_blank" rel="noopener">
+      Démarrer sur WhatsApp
+    </a>
+    <a class="btn btn-secondary" href="mailto:augustin.fotso.quant@gmail.com">
+      Écrire un email
+    </a>
+  </div>
+</div>
 
 <footer>
   <span class="accent-bar"></span><span class="brand">FOTSO COMPANY</span> · QUANT · AUDIT · RESEARCH · Anti-overfit. Anti-gourou. Données d'abord.
