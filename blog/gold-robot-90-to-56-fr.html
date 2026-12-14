@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De 90 % à 56 % : pourquoi nous avons abandonné notre robot — FOTSO COMPANY</title>
+<meta name="description" content="Notre robot sur l'or réussissait 90 % des challenges prop firm simulés sur 2022-2026. Sur 2008-2021, il tombe à 56 %. Les chiffres, la méthode et ce que tu peux vérifier sur ton propre robot.">
+<meta name="author" content="Augustin Kuate Fotso — FOTSO COMPANY">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FOTSO COMPANY">
+<meta property="og:title" content="De 90 % à 56 % : pourquoi nous avons abandonné notre robot">
+<meta property="og:description" content="Un bon backtest, une confirmation réussie, puis le test qui a tout arrêté.">
+<meta property="og:url" content="https://augustinfotso67-cloud.github.io/fotso-audit/blog/gold-robot-90-to-56-fr.html">
+<meta property="og:image" content="https://augustinfotso67-cloud.github.io/fotso-audit/FOTSO_01_courbe.jpeg">
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-deep: #06182e;
+    --navy-soft: #13304a;
+    --accent: #facc15;
+    --accent-br: #fde047;
+    --accent-deep: #ca8a04;
+    --text: #1f2937;
+    --text-soft: #374151;
+    --muted: #6b7280;
+    --muted-light: #9ca3af;
+    --border: #e2e8f0;
+    --border-soft: #f1f5f9;
+    --light-bg: #f8fafc;
+    --warn-bg: #fef9e7;
+    --warn-border: #facc15;
+    --danger-bg: #fef2f2;
+    --danger: #dc2626;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Charter', 'Iowan Old Style', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+    color: var(--text);
+    background: #ffffff;
+    line-height: 1.7;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .topbar {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 18px 0;
+    border-bottom: 3px solid var(--accent);
+  }
+  .topbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #ffffff;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: -1px;
+  }
+  .brand-name { font-weight: 700; font-size: 16px; letter-spacing: 1.5px; }
+  .brand-tag { font-size: 10px; letter-spacing: 2.5px; color: var(--accent); margin-top: 2px; font-weight: 500; }
+  .nav-back { font-size: 13px; color: #cbd5e1; text-decoration: none; letter-spacing: 0.5px; }
+  .nav-back:hover { color: var(--accent); }
+
+  .lang-switch {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 8px;
+    border: 1px solid var(--accent);
+    margin-left: 14px;
+  }
+  .lang-switch:hover { background: var(--accent); color: var(--navy); }
+
+  .article { max-width: 720px; margin: 0 auto; padding: 60px 32px 80px; }
+  .article-header { margin-bottom: 50px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
+  .article-category {
+    display: inline-block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--accent-deep);
+    background: var(--warn-bg);
+    padding: 6px 12px;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .article-title {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+  .article-subtitle {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 30px;
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .article-meta .author { color: var(--navy); font-weight: 600; }
+  .article-meta .separator { color: var(--border); }
+  .article-meta .series-tag {
+    background: var(--navy);
+    color: var(--accent);
+    padding: 4px 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .article-body { color: var(--text-soft); }
+  .article-body section { margin-bottom: 44px; }
+  .article-body h2 {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 26px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 8px;
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .article-body h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+  }
+  .article-body h2 .section-num {
+    color: var(--accent-deep);
+    font-weight: 800;
+    margin-right: 12px;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+  .article-body h3 {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 28px;
+    margin-bottom: 12px;
+  }
+  .article-body p { margin-bottom: 18px; font-size: 18px; line-height: 1.75; }
+  .article-body p.lead { font-size: 20px; color: var(--navy); font-weight: 500; line-height: 1.6; }
+  .article-body strong { color: var(--navy); font-weight: 700; }
+  .article-body em { font-style: italic; }
+  .article-body ul, .article-body ol { margin: 14px 0 24px 0; padding-left: 28px; }
+  .article-body ul li, .article-body ol li { margin-bottom: 10px; line-height: 1.7; }
+  .article-body ul li::marker { color: var(--accent-deep); }
+  .article-body code {
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 15px;
+    background: var(--light-bg);
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+
+  .pullquote {
+    margin: 28px 0;
+    padding: 22px 28px;
+    background: var(--warn-bg);
+    border-left: 4px solid var(--accent);
+    font-family: 'Charter', Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .pullquote .quote-source {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-style: normal;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .stat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0 28px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    border: 1px solid var(--border);
+  }
+  .stat-table thead th {
+    background: var(--navy);
+    color: var(--accent);
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .stat-table tbody td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+  .stat-table tbody tr:nth-child(even) { background: var(--light-bg); }
+  .stat-table .metric { font-weight: 600; color: var(--navy); width: 38%; }
+  .stat-table .value-bad { color: var(--danger); font-weight: 700; }
+  .stat-table .value-ok { color: var(--navy); font-weight: 600; }
+
+  .redflag {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    padding: 22px 26px;
+    margin: 24px 0;
+  }
+  .redflag-title {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 8px;
+  }
+  .redflag-title .redflag-num {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    background: var(--danger);
+    color: #ffffff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-right: 10px;
+    vertical-align: middle;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .redflag p { color: var(--text); margin-bottom: 10px; }
+  .redflag p:last-child { margin-bottom: 0; }
+
+  .math-callout {
+    background: var(--light-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    padding: 22px 28px;
+    margin: 22px 0;
+    font-family: 'SF Mono', 'Menlo', Consolas, monospace;
+    font-size: 15px;
+    color: var(--navy);
+    line-height: 1.7;
+  }
+  .math-callout .math-title {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .math-callout .math-conclusion {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-family: 'Charter', Georgia, serif;
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .timeline { margin: 26px 0; border-left: 3px solid var(--accent); padding-left: 24px; }
+  .timeline-item { margin-bottom: 20px; position: relative; }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .timeline-date {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--accent-deep);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .timeline-text {
+    font-family: 'Charter', Georgia, serif;
+    font-size: 16px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  .checklist {
+    background: var(--navy);
+    color: #e2e8f0;
+    padding: 32px 36px;
+    margin: 32px 0;
+    border-radius: 4px;
+    border-top: 4px solid var(--accent);
+  }
+  .checklist h3 {
+    color: var(--accent) !important;
+    font-family: 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 13px !important;
+    letter-spacing: 3px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    margin-top: 0 !important;
+    margin-bottom: 22px !important;
+  }
+  .checklist ul { list-style: none; padding-left: 0; margin: 0; }
+  .checklist ul li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    border-bottom: 1px dashed var(--navy-soft);
+  }
+  .checklist ul li:last-child { border-bottom: none; }
+  .checklist ul li::before {
+    content: "▢";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .checklist-conclusion {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--navy-soft);
+    color: var(--accent-br);
+    font-style: italic;
+    font-family: 'Charter', Georgia, serif;
+    font-size: 16px;
+  }
+
+  .conclusion-emphasis {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--accent);
+    padding: 18px 24px;
+    margin: 22px 0;
+    font-family: 'Charter', Georgia, serif;
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .disclosure {
+    background: var(--light-bg);
+    border: 1px dashed var(--muted-light);
+    padding: 16px 20px;
+    margin: 30px 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .disclosure strong { color: var(--navy); }
+
+  .signature {
+    margin-top: 60px;
+    padding-top: 36px;
+    border-top: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .signature-mark {
+    width: 56px;
+    height: 56px;
+    background: var(--navy);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .signature-text { font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .signature-text .name { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0.3px; }
+  .signature-text .role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .signature-text .links { font-size: 12px; color: var(--accent-deep); margin-top: 6px; letter-spacing: 0.3px; }
+  .signature-text .links a { color: var(--accent-deep); text-decoration: none; margin-right: 14px; }
+  .signature-text .links a:hover { text-decoration: underline; }
+
+  .article-footer {
+    background: var(--navy-deep);
+    color: #cbd5e1;
+    padding: 40px 0;
+    text-align: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .article-footer .footer-brand { color: var(--accent); font-weight: 700; letter-spacing: 2px; font-size: 13px; margin-bottom: 10px; }
+  .article-footer .footer-tag { color: var(--muted-light); font-style: italic; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .article { padding: 40px 22px 60px; }
+    .article-title { font-size: 28px; }
+    .article-subtitle { font-size: 17px; }
+    .article-body h2 { font-size: 22px; }
+    .article-body p, .article-body p.lead { font-size: 16px; }
+    .pullquote { font-size: 17px; padding: 18px 20px; }
+    .checklist { padding: 24px 22px; }
+    .topbar-inner { padding: 0 22px; }
+    .signature { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .stat-table { font-size: 14px; }
+    .stat-table thead th, .stat-table tbody td { padding: 10px 12px; }
+    .math-callout { font-size: 13px; padding: 18px 22px; }
+  }
+
+  @media print {
+    .topbar, .article-footer { display: none; }
+    body { font-size: 11pt; }
+    .article { max-width: 100%; padding: 0; }
+    .article-title { color: #000 !important; }
+    .pullquote, .checklist, .redflag, .math-callout { break-inside: avoid; }
+  }
+
+  /* Graphique annuel */
+  .chart { margin: 26px 0 30px; border: 1px solid var(--border); padding: 22px 22px 18px; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .chart-title { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+  .chart-sub { font-size: 13.5px; color: var(--muted); margin: 4px 0 14px; line-height: 1.5; }
+  .chart-legend { display: flex; gap: 18px; font-size: 13px; color: var(--text-soft); margin-bottom: 18px; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .chart-legend i { width: 12px; height: 12px; border-radius: 3px; }
+  .up { background: #1d5fa8; } .down { background: #dc2626; }
+  .plot { position: relative; padding-left: 28px; }
+  .plot-area { position: relative; height: 230px; display: flex; gap: 16px; }
+  .grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--border); }
+  .grid.zero { background: var(--muted-light); }
+  .grid em { position: absolute; left: -28px; top: -8px; width: 22px; text-align: right; font-size: 11px; font-style: normal; line-height: 16px; color: var(--muted); }
+  .period { position: relative; display: flex; height: 100%; }
+  .period .name { position: absolute; left: 0; right: 0; top: calc(100% + 22px); padding-top: 5px; border-top: 1px solid var(--muted-light); text-align: center; font-size: 12px; line-height: 1.35; color: var(--text-soft); }
+  .col { position: relative; flex: 1; height: 100%; }
+  .col i { position: absolute; left: 50%; width: 64%; max-width: 22px; transform: translateX(-50%); }
+  .col i.up { border-radius: 4px 4px 0 0; } .col i.down { border-radius: 0 0 4px 4px; }
+  .col b { position: absolute; left: 50%; transform: translateX(-50%); font-size: 11.5px; line-height: 14px; color: var(--navy); white-space: nowrap; }
+  .col span { position: absolute; top: calc(100% + 4px); left: 0; right: 0; text-align: center; font-size: 11px; line-height: 14px; color: var(--muted); }
+  .col::after {
+    content: attr(data-tip); position: absolute; left: 0; top: 0; width: max-content; max-width: 190px; background: var(--navy-deep); color: #fff;
+    font-size: 12.5px; line-height: 1.4; padding: 6px 10px; border-radius: 5px; opacity: 0; pointer-events: none; z-index: 3;
+  }
+  .col.tr::after { left: auto; right: 0; }
+  .col:hover, .col:focus-visible { background: rgba(10, 37, 64, 0.05); outline: none; }
+  .col:hover::after, .col:focus-visible::after { opacity: 1; }
+  .chart details { margin-top: 76px; font-size: 13.5px; color: var(--text-soft); }
+  .chart summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  .chart .stat-table { margin: 12px 0 0; font-size: 13.5px; }
+  .chart .stat-table td { padding: 7px 12px; }
+  .stat-table .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stat-table thead th.n { text-align: right; }
+  .article-body a.inline { color: var(--navy); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .cta-btn { display: inline-block; margin-top: 4px; padding: 14px 24px; background: var(--navy); color: #fff; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; border-radius: 6px; }
+  .cta-btn:hover { background: var(--navy-deep); }
+  .cta-btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+  @media (max-width: 640px) {
+    .chart { padding: 18px 12px 14px; }
+    .plot-area { gap: 8px; height: 210px; }
+    .col b { font-size: 10px; } .col span { font-size: 9.5px; }
+    .period .name { font-size: 11px; }
+    .stat-table.tight thead th { font-size: 10px; letter-spacing: 0.5px; padding: 10px 8px; }
+    .stat-table.tight tbody td { padding: 10px 8px; font-size: 13.5px; }
+    .article-meta { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <div class="brand-mark">F</div>
+      <div>
+        <div class="brand-name">FOTSO COMPANY</div>
+        <div class="brand-tag">QUANT · AUDIT · RESEARCH</div>
+      </div>
+    </a>
+    <div><a class="nav-back" style="white-space:nowrap" href="../index.html">← Retour</a></div>
+  </div>
+</header>
+
+<article class="article">
+
+  <header class="article-header">
+    <span class="article-category">PROP FIRM · ÉTUDE DE CAS</span>
+    <h1 class="article-title">De 90 % à 56 % : pourquoi nous avons abandonné notre robot</h1>
+    <p class="article-subtitle">Un bon backtest, une confirmation réussie, puis le test qui a tout arrêté.</p>
+    <div class="article-meta">
+      <span class="series-tag">FOTSO WATCH #3</span>
+      <span class="author">Augustin Kuate Fotso</span>
+      <span class="separator">·</span>
+      <span>14 décembre 2026</span>
+      <span class="separator">·</span>
+      <span>6 min de lecture</span>
+    </div>
+  </header>
+
+  <div class="article-body">
+
+    <section>
+      <p class="lead">Début décembre, notre robot sur l'or réussissait 90 % des challenges prop firm que nous avions simulés. Une semaine plus tard, nous l'avons abandonné.</p>
+
+      <p>Nous n'avons changé ni ses règles, ni ses coûts, ni son risque. Nous l'avons seulement fait passer sur des années qu'il n'avait jamais vues : de 2008 à 2021. Le taux de réussite est tombé à 56 %, et 31 % des comptes étaient perdus.</p>
+
+      <p>Voici comment nous en sommes arrivés là, et comment faire la même vérification sur ton robot.</p>
+
+      <div class="disclosure">
+        <strong>À savoir.</strong> Tous les résultats viennent de simulations, sans argent réel. FOTSO COMPANY vend des audits de robots, dont un audit prop firm. Nous publions les résultats de cette stratégie, pas ses règles exactes. Cet article n'est pas un conseil en investissement.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="section-num">01</span>Un premier backtest fait sérieusement</h2>
+
+      <p>Le robot suit la tendance sur l'or (XAUUSD). Il prend peu de trades : environ 40 par an.</p>
+
+      <p>Nous avions essayé sept versions de trois idées différentes sur 2022-2024. Les critères de sélection étaient écrits avant les tests, et une seule version les a remplis. Nous l'avons ensuite lancée une seule fois sur 2025-2026, des données mises de côté jusque-là. Elle a tenu : profit factor de 1,56 sur 42 trades.</p>
+
+      <p>Nous avons alors simulé des challenges avec les règles les plus courantes : objectif de +10 %, perte maximale de 5 % par jour et de 10 % au total, sans limite de temps. Avec 2 % de risque par trade, 90 % des challenges réussissaient et 1 % perdait le compte.</p>
+
+      <p>Beaucoup de vendeurs s'arrêteraient là. Beaucoup d'acheteurs aussi.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">02</span>Ce qui nous a fait douter</h2>
+
+      <p>Deux résultats nous gênaient.</p>
+
+      <ul>
+        <li><strong>La même règle ne tenait pas sur d'autres marchés.</strong> Sur un panier de huit marchés (or, argent, indices, devises, bitcoin), le profit factor était de 0,91 : l'ensemble perdait de l'argent.</li>
+        <li><strong>Les mois juste avant le backtest étaient mauvais.</strong> De septembre à décembre 2021, le robot perdait sur l'or aussi.</li>
+      </ul>
+
+      <p>Notre bon résultat reposait donc sur un seul marché et sur quatre années. Il fallait remonter plus loin.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">03</span>Décider avant de regarder</h2>
+
+      <p>Avant de télécharger les anciennes données, nous avons écrit trois critères, et ce que nous ferions dans chaque cas. Si le robot passait, nous le programmions pour MetaTrader. S'il échouait, nous arrêtions, sans chercher une nouvelle variante.</p>
+
+      <p>Cette étape compte plus que le test lui-même. Après un mauvais résultat, on trouve toujours un réglage qui l'améliore. Ce réglage ne prouve rien : il a été choisi parce qu'il marche sur ces données-là.</p>
+
+      <p>Le test a tourné une seule fois, le 14 décembre, sur 533 trades.</p>
+
+      <table class="stat-table tight">
+        <thead>
+          <tr><th>Critère fixé d'avance</th><th>Résultat</th><th>Verdict</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="metric">Profit factor d'au moins 1,10</td><td>1,098</td><td class="value-bad">Manqué</td></tr>
+          <tr><td class="metric">Encore en gain avec des coûts 70 % plus élevés</td><td>Oui</td><td class="value-ok">Réussi</td></tr>
+          <tr><td class="metric">Au moins la moitié des années complètes en gain</td><td>5 sur 13</td><td class="value-bad">Manqué</td></tr>
+        </tbody>
+      </table>
+
+      <p>Le premier critère est manqué de très peu. Il aurait été facile d'arrondir 1,098 à 1,10. Le troisième ne laisse aucun doute : huit années complètes sur treize finissent en perte.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">04</span>Trois années font presque tout le gain</h2>
+
+      <p>Le graphique compte les gains en R : 1 R est la somme risquée sur un trade. Avec 2 % de risque par trade, +5 R représente environ +10 % sur le compte.</p>
+
+      <figure class="chart">
+        <div class="chart-title">Résultat du robot par année, en R</div>
+        <div class="chart-sub">Coûts inclus. 2021, 2022 et 2026 sont des années partielles. Touche ou survole une barre pour lire sa valeur.</div>
+        <div class="chart-legend"><span><i class="up"></i>Année en gain</span><span><i class="down"></i>Année en perte</span></div>
+        <div class="plot">
+          <div class="plot-area">
+            <div class="grid" style="bottom:92.86%"><em>+8</em></div><div class="grid" style="bottom:64.29%"><em>+4</em></div><div class="grid zero" style="bottom:35.71%"><em>0</em></div><div class="grid" style="bottom:7.14%"><em>−4</em></div>
+            <div class="period" style="flex:14">
+            <div class="col" tabindex="0" data-tip="2008 : −3,8 R"><i class="down" style="height:27.14%;top:64.29%"></i><span>08</span></div>
+            <div class="col" tabindex="0" data-tip="2009 : −1,2 R"><i class="down" style="height:8.57%;top:64.29%"></i><span>09</span></div>
+            <div class="col" tabindex="0" data-tip="2010 : −0,9 R"><i class="down" style="height:6.43%;top:64.29%"></i><span>10</span></div>
+            <div class="col" tabindex="0" data-tip="2011 : +8,2 R"><i class="up" style="height:58.57%;bottom:35.71%"></i><b style="bottom:calc(94.29% + 3px)">+8,2</b><span>11</span></div>
+            <div class="col" tabindex="0" data-tip="2012 : +2,9 R"><i class="up" style="height:20.71%;bottom:35.71%"></i><span>12</span></div>
+            <div class="col" tabindex="0" data-tip="2013 : +1,9 R"><i class="up" style="height:13.57%;bottom:35.71%"></i><span>13</span></div>
+            <div class="col" tabindex="0" data-tip="2014 : −1,4 R"><i class="down" style="height:10.00%;top:64.29%"></i><span>14</span></div>
+            <div class="col" tabindex="0" data-tip="2015 : −0,6 R"><i class="down" style="height:4.29%;top:64.29%"></i><span>15</span></div>
+            <div class="col" tabindex="0" data-tip="2016 : −2,7 R"><i class="down" style="height:19.29%;top:64.29%"></i><span>16</span></div>
+            <div class="col" tabindex="0" data-tip="2017 : −2,4 R"><i class="down" style="height:17.14%;top:64.29%"></i><span>17</span></div>
+            <div class="col" tabindex="0" data-tip="2018 : +3,5 R"><i class="up" style="height:25.00%;bottom:35.71%"></i><span>18</span></div>
+            <div class="col" tabindex="0" data-tip="2019 : +7,8 R"><i class="up" style="height:55.71%;bottom:35.71%"></i><b style="bottom:calc(91.43% + 3px)">+7,8</b><span>19</span></div>
+            <div class="col" tabindex="0" data-tip="2020 : −0,7 R"><i class="down" style="height:5.00%;top:64.29%"></i><span>20</span></div>
+            <div class="col tr" tabindex="0" data-tip="2021 (jusqu'à juillet) : +2,8 R"><i class="up" style="height:20.00%;bottom:35.71%"></i><span>21</span></div>
+            <div class="name">Années testées en dernier</div>
+            </div>
+            <div class="period" style="flex:5">
+            <div class="col tr" tabindex="0" data-tip="2022 (à partir d'avril) : +2,6 R"><i class="up" style="height:18.57%;bottom:35.71%"></i><span>22</span></div>
+            <div class="col tr" tabindex="0" data-tip="2023 : +0,9 R"><i class="up" style="height:6.43%;bottom:35.71%"></i><span>23</span></div>
+            <div class="col tr" tabindex="0" data-tip="2024 : +1,3 R"><i class="up" style="height:9.29%;bottom:35.71%"></i><span>24</span></div>
+            <div class="col tr" tabindex="0" data-tip="2025 : +7,4 R"><i class="up" style="height:52.86%;bottom:35.71%"></i><b style="bottom:calc(88.57% + 3px)">+7,4</b><span>25</span></div>
+            <div class="col tr" tabindex="0" data-tip="2026 (jusqu'à avril) : −0,1 R"><i class="down" style="height:0.71%;top:64.29%"></i><span>26</span></div>
+            <div class="name">Premier backtest</div>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>Voir les valeurs</summary>
+          <table class="stat-table"><thead><tr><th>Année</th><th>Résultat</th></tr></thead><tbody><tr><td>2008</td><td>−3,8 R</td></tr><tr><td>2009</td><td>−1,2 R</td></tr><tr><td>2010</td><td>−0,9 R</td></tr><tr><td>2011</td><td>+8,2 R</td></tr><tr><td>2012</td><td>+2,9 R</td></tr><tr><td>2013</td><td>+1,9 R</td></tr><tr><td>2014</td><td>−1,4 R</td></tr><tr><td>2015</td><td>−0,6 R</td></tr><tr><td>2016</td><td>−2,7 R</td></tr><tr><td>2017</td><td>−2,4 R</td></tr><tr><td>2018</td><td>+3,5 R</td></tr><tr><td>2019</td><td>+7,8 R</td></tr><tr><td>2020</td><td>−0,7 R</td></tr><tr><td>2021 (jusqu'à juillet)</td><td>+2,8 R</td></tr><tr><td>2022 (à partir d'avril)</td><td>+2,6 R</td></tr><tr><td>2023</td><td>+0,9 R</td></tr><tr><td>2024</td><td>+1,3 R</td></tr><tr><td>2025</td><td>+7,4 R</td></tr><tr><td>2026 (jusqu'à avril)</td><td>−0,1 R</td></tr></tbody></table>
+        </details>
+      </figure>
+
+      <p>Sur l'ensemble des deux périodes, le robot gagne environ 25 R. Les années 2011, 2019 et 2025 en apportent 23,5 à elles seules. Le reste du temps, il fait presque du surplace.</p>
+
+      <p>Pour un challenge, ce surplace est dangereux. Entre juillet 2013 et août 2019, le robot n'a pas fait un seul nouveau sommet. Sa pire baisse atteint 12,7 R. À 2 % par trade, cela représente plus de 20 % du compte, alors que la limite totale est de 10 %.</p>
+    </section>
+
+    <section>
+      <h2><span class="section-num">05</span>56 %, c'est presque pile ou face</h2>
+
+      <table class="stat-table tight">
+        <thead>
+          <tr><th>2 % par trade</th><th class="n">Réussi</th><th class="n">Compte perdu</th><th class="n">En cours</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="metric">2022-2026</td><td class="n">90 %</td><td class="n">1 %</td><td class="n">9 %</td></tr>
+          <tr><td class="metric">2008-2021</td><td class="n">56 %</td><td class="n">31 %</td><td class="n">13 %</td></tr>
+        </tbody>
+      </table>
+
+      <p>Un taux de 56 % peut sembler correct. Pour le juger, il faut savoir ce que donne le hasard.</p>
+
+      <p>Nous avons pris les trades de 2008-2021 et retiré leur gain moyen, pour obtenir une stratégie qui ne gagne ni ne perd à long terme. Sans limite de temps, elle réussit quand même 49 % des challenges. C'est logique : l'objectif est à +10 % et l'élimination à −10 %.</p>
+
+      <p>Nous avons ensuite créé 4 000 historiques de 533 trades avec cette stratégie sans avantage. Un sur quatre affiche un taux de réussite aussi bon que celui de notre robot, ou meilleur. Nous ne pouvons donc pas distinguer ses 56 % de la chance.</p>
+
+      <div class="conclusion-emphasis">
+        Avec un objectif de +10 % et une perte maximale de 10 %, compare un taux de réussite annoncé à 50 %, pas à zéro. Si l'objectif est plus bas que la perte maximale, le hasard fait encore mieux.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="section-num">06</span>Ce que nous ne savons pas</h2>
+
+      <ul>
+        <li><strong>Pourquoi 2022-2026 était si bon.</strong> La hausse de l'or ne suffit pas à l'expliquer : en 2009, 2010 et 2020, l'or a pris environ 25 % ou plus, et le robot a perdu. Le hasard donne rarement un taux de 90 % : moins d'une fois sur cent pour une stratégie seule. Mais nous en avions essayé sept, ce qui augmente les chances de tomber sur un bon résultat par chance.</li>
+        <li><strong>Ce que fera ce robot demain.</strong> Il peut connaître une nouvelle année comme 2025. Nous n'avons aucun moyen de savoir laquelle.</li>
+        <li><strong>L'effet des pertes latentes.</strong> Notre simulation ne voit que les trades clôturés. Les prop firms comptent aussi les positions ouvertes, donc les vrais résultats pourraient être moins bons.</li>
+        <li><strong>L'effet exact du changement de données.</strong> Les prix de 2008-2021 viennent de Dukascopy, ceux de 2022-2026 d'Exness. Sur les mois où nous avons les deux, l'écart médian est de 0,06 $ par once. Nous ne pouvons pas faire ce contrôle sur les années plus anciennes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="section-num">07</span>Les questions à poser sur ton robot</h2>
+
+      <div class="checklist">
+        <h3>Avant de payer un challenge</h3>
+        <ul>
+          <li>Le backtest couvre-t-il au moins dix ans, ou seulement les dernières bonnes années ?</li>
+          <li>Combien d'années finissent en perte ? Demande le résultat année par année.</li>
+          <li>Que reste-t-il du gain sans les deux meilleures années ?</li>
+          <li>Combien de versions ont été essayées avant celle qu'on te montre ?</li>
+          <li>Le taux de réussite annoncé compte-t-il aussi les challenges jamais terminés ?</li>
+          <li>Quelle est la pire baisse, avec le risque par trade que tu utiliseras vraiment ?</li>
+        </ul>
+        <div class="checklist-conclusion">Si le vendeur ne peut pas répondre, tu ne connais pas encore ce robot.</div>
+      </div>
+
+      <p>Abandonner ce robot nous a coûté une semaine de travail. Le mettre en challenge aurait pu nous coûter plusieurs comptes.</p>
+
+      <p>Nous faisons cette vérification sur ton robot, avec les chiffres de ta prop firm. L'audit coûte 35 $ et le rapport arrive sous 48 h.</p>
+
+      <p><a class="cta-btn" href="../audit-prop-firm.html">Voir l'audit prop firm</a></p>
+    </section>
+
+    <div class="signature">
+      <div class="signature-mark">F</div>
+      <div class="signature-text">
+        <div class="name">Augustin Kuate Fotso</div>
+        <div class="role">Fondateur — FOTSO COMPANY · Quant · Audit · Research</div>
+        <div class="links">
+          <a href="https://augustinfotso67-cloud.github.io/fotso-audit/">augustinfotso67-cloud.github.io/fotso-audit</a>
+          <a href="https://github.com/augustinfotso67-cloud">github.com/augustinfotso67-cloud</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer class="article-footer">
+  <div class="footer-brand">FOTSO COMPANY</div>
+  <div class="footer-tag">Anti-overfit. Anti-gourou. Données d'abord.</div>
+</footer>
+
+</body>
+</html>
